@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2 class="mb-4">Student Result</h2>
+    
+    <p><strong>Name:</strong> {{ name }}</p>
+
+    <p>
+        <strong>Grade:</strong> 
+        {% if grade == "A" %}
+            <span class="grade-a">{{ grade }}</span>
+        {% elif grade == "B" %}
+            <span class="grade-b">{{ grade }}</span>
+        {% else %}
+            <span class="grade-c">{{ grade }}</span>
+        {% endif %}
+    </p>
+
+    <h4>Subject Marks</h4>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for subject in subjects %}
+            <tr>
+                <td>{{ subject.name }}</td>
+                <td>{{ subject.marks }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

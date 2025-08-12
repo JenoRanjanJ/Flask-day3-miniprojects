@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Meet Our Team</h2>
+<div class="team-container">
+    {% for member in team %}
+    <div class="team-card {% if member.role == 'Team Lead' %}highlight{% endif %}">
+        <img src="{{ member.photo }}" alt="{{ member.name }}">
+        <h3>{{ member.name }}</h3>
+        <p>{{ member.role }}</p>
+        {% if member.role == 'Team Lead' %}
+            <span class="badge">Team Lead</span>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Our Top Picks</h2>
+
+<div class="movie-container">
+    {% for movie in movies %}
+    <div class="movie-card">
+        <img src="{{ url_for('static', filename='images/' ~ movie.poster) }}" alt="{{ movie.title }}" class="movie-poster">
+        <h3>{{ movie.title }}</h3>
+
+        {% if movie.new_release %}
+            <p class="new-badge">🌟 New Release!</p>
+        {% endif %}
+
+        <div class="rating">
+            {% for i in range(movie.rating) %}
+                <img src="{{ url_for('static', filename='images/star.png') }}" alt="star" class="star">
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

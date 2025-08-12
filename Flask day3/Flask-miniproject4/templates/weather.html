@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Today's Weather - {{ weather.city }}</h2>
+
+<div class="weather-card">
+    <img src="{{ url_for('static', filename='images/' ~ weather.icon) }}" alt="{{ weather.condition }}" class="weather-icon">
+    <p><strong>Condition:</strong> {{ weather.condition }}</p>
+    <p><strong>Temperature:</strong> {{ weather.temperature }}°C</p>
+
+    {% if weather.temperature > 30 %}
+        <p class="alert">💧 Stay Hydrated!</p>
+    {% endif %}
+</div>
+
+<h3>Temperature Trend (Last 7 Days)</h3>
+<canvas id="tempChart" width="400" height="200"></canvas>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const temps = {{ weather.temperatures_last_week | tojson | safe }};
+    renderTemperatureChart(temps);
+</script>
+{% endblock %}
